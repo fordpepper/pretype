@@ -1,0 +1,6 @@
+train/.venv/
+train/raw/
+train/corpus_*.txt
+train/*.log
+__pycache__/
+train/*.pt

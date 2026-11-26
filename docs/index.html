@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pretype: it guesses your next letter</title>
+<meta name="description" content="A tiny model that runs in your browser, guesses the next letter you type, and learns how you write.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232E44D6'/><text x='16' y='23' font-family='sans-serif' font-weight='800' font-size='20' text-anchor='middle' fill='white'>p</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1 class="mark">pretype</h1>
+  <nav class="actions">
+    <button class="btn" id="teach" type="button">Teach from a file</button><input id="file" type="file" accept=".txt,.md,text/*" hidden>
+    <button class="btn quiet" id="forget" type="button">Forget me</button>
+  </nav>
+</header>
+
+<main class="stage">
+  <section class="write" aria-label="Writing surface">
+    <div class="field">
+      <div class="mirror" id="mirror" aria-hidden="true"></div>
+      <textarea id="ta" spellcheck="false" autocapitalize="off" autocomplete="off"
+        placeholder="Start typing. It guesses your next letter, and gets better at it the more you write."></textarea>
+    </div>
+    <div class="trail" id="trail" aria-hidden="true"></div>
+    <p class="hint" id="hint"><kbd>Tab</kbd> takes the grey letters. Everything stays in this browser.</p>
+  </section>
+
+  <aside class="oracle" aria-live="off">
+    <div class="glyph-wrap">
+      <div class="glyph" id="glyph">·</div>
+      <div class="glyph-label" id="glyphLabel">loading the model</div>
+    </div>
+    <ol class="runners" id="runners"></ol>
+    <dl class="stats">
+      <div class="lead"><dt>Guessed right</dt><dd id="sRecent">–</dd></div>
+      <div><dt>All time</dt><dd id="sAll">–</dd></div>
+      <div><dt>Your speed</dt><dd id="sWpm">–</dd></div>
+      <div><dt>Thinks in</dt><dd id="sLat">–</dd></div>
+      <div><dt>Learned</dt><dd id="sLearn">–</dd></div>
+    </dl>
+  </aside>
+</main>
+
+<footer class="foot">
+  <p>A 264k-parameter recurrent network, pretrained on books and Wikipedia, blended with a model of your own typing that updates on every keystroke. <a href="https://github.com/fordpepper/pretype">Source</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
